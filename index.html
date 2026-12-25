@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US CMATIX (@us_cmatix) — Cinematic Reel Creator & Video Editor | Chh. Sambhajinagar</title>
+  <meta name="description" content="US CMATIX (@us_cmatix) — Cinematic Reel Creator & Video Editor in Chh. Sambhajinagar, Maharashtra. 4K iPhone 17 Pro Max & gimbal-stabilized reels." />
+
+  <!-- Google Fonts: Playfair Display, Space Grotesk, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050506',
+            surface: '#0b0b0e',
+            elevated: '#101014',
+            hairline: 'rgba(255, 255, 255, 0.10)',
+            gold: '#e5c17b',
+            goldDim: 'rgba(229, 193, 123, 0.16)'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #050506;
+      color: #f4f4f6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .editorial-grid {
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(229, 193, 123, 0.08), transparent 42%),
+        linear-gradient(to bottom, rgba(5, 5, 6, 0.92), rgba(5, 5, 6, 1));
+    }
+
+    .glass-bar {
+      background: rgba(5, 5, 6, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .card-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 193, 123, 0.45);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272f;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f4d;
+    }
+  </style>
+</head>
+<body class="editorial-grid min-h-screen antialiased selection:bg-gold/30 selection:text-white">
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-40 glass-bar border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4 py-3">
+      <a href="#top" class="flex items-center gap-3 min-w-0 group">
+        <div class="relative w-11 h-11 rounded-full overflow-hidden border border-gold/40 bg-elevated shrink-0">
+          <img
+            src="logo.jpg"
+            alt="US CMATIX Logo"
+            class="w-full h-full object-cover"
+            onerror="handleImgFallback(this, 'US CMATIX', 'Logo')"
+          />
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold tracking-[0.14em] text-sm sm:text-base text-white truncate">US CMATIX</span>
+            <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-goldDim text-gold border border-gold/30">@us_cmatix</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 tracking-wider uppercase truncate">CAPTURE · CREATE · INSPIRE</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm text-zinc-300">
+        <a href="#services" class="hover:text-gold transition-colors">Services</a>
+        <a href="#gear" class="hover:text-gold transition-colors">Gear</a>
+        <a href="#pricing" class="hover:text-gold transition-colors">Pricing</a>
+        <button type="button" onclick="openComplianceModal('about')" class="hover:text-gold transition-colors">About</button>
+        <button type="button" onclick="openComplianceModal('contact')" class="hover:text-gold transition-colors">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="copyPhoneNumber()"
+          class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-elevated border border-hairline text-xs text-zinc-200 hover:border-gold/50 transition-colors"
+          title="Copy primary phone 8055606469"
+        >
+          <span class="text-gold">📞</span>
+          <span>8055606469</span>
+        </button>
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="px-4 py-2.5 rounded-xl bg-gold text-obsidian font-display font-semibold text-xs sm:text-sm hover:bg-[#f0cf8e] transition-colors shadow-lg shadow-gold/10"
+        >
+          Book Shoot
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs text-zinc-300">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span>Chh. Sambhajinagar, Maharashtra</span>
+            <span class="text-zinc-600">|</span>
+            <span class="text-gold font-medium">@us_cmatix</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight text-white">
+            Cinematic Reels &amp;
+            <span class="block italic text-gold mt-1">Cinematic Stories.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+            Gimbal-stabilized 4K reels shot on iPhone 17 Pro Max with calibrated color grading—transparent pricing, zero hidden charges.
+            <span class="block text-sm text-zinc-400 mt-2">
+              मराठी सेवा: बिझनेस प्रमोशन, दुकान ओपनिंग, कार डिलिव्हरी, सण-उत्सव आणि वेडिंग सिनेमॅटिक रील्स.
+            </span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+            <button
+              type="button"
+              onclick="openBookingModal('वेडिंग सिनेमॅटिक पॅकेज (Wedding Cinematic Package)')"
+              class="px-6 py-3.5 rounded-xl bg-gold text-obsidian font-display font-semibold text-sm hover:bg-[#f0cf8e] transition-all"
+            >
+              Book Shoot
+            </button>
+            <a
+              href="#services"
+              class="px-6 py-3.5 rounded-xl bg-surface border border-hairline text-white font-display font-medium text-sm hover:border-gold/50 transition-colors"
+            >
+              Explore Services
+            </a>
+            <button
+              type="button"
+              onclick="copyPhoneNumber()"
+              class="px-4 py-3.5 rounded-xl bg-elevated border border-hairline text-zinc-200 text-sm hover:border-gold/40 transition-colors"
+            >
+              Copy 8055606469
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-zinc-400">
+            <div>Direct / WhatsApp: <a href="https://wa.me/918055606469" target="_blank" rel="noopener noreferrer" class="text-white hover:text-gold font-medium">8055606469</a></div>
+            <div>Alt Call: <a href="tel:+919420313120" class="text-white hover:text-gold font-medium">9420313120</a></div>
+            <div class="text-gold/90 tracking-widest uppercase text-xs">CAPTURE · CREATE · INSPIRE</div>
+          </div>
+        </div>
+
+        <!-- Hero Studio Gimbal Card (gimbal.jpg + logo.jpg) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-hairline bg-gradient-to-b from-elevated via-surface to-obsidian shadow-2xl flex flex-col justify-between min-h-[420px] max-w-md mx-auto lg:max-w-none">
+            <div class="relative flex-1 min-h-[300px] overflow-hidden bg-obsidian">
+              <img
+                src="gimbal.jpg"
+                alt="US CMATIX Gimbal Rig"
+                class="w-full h-full object-cover"
+                onerror="handleGimbalFallback(this)"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-obsidian/20 to-transparent pointer-events-none"></div>
+              <div class="absolute top-4 inset-x-4 flex items-center justify-between gap-3">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-display bg-obsidian/75 px-3 py-1 rounded-full border border-white/10">4K · 60FPS · LOG GRADE</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-goldDim text-gold border border-gold/30">@us_cmatix</span>
+              </div>
+            </div>
+
+            <div class="p-6 border-t border-hairline bg-surface flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-full overflow-hidden border border-gold/40 bg-obsidian shrink-0">
+                  <img
+                    src="logo.jpg"
+                    alt="US CMATIX Studio Emblem"
+                    class="w-full h-full object-cover"
+                    onerror="handleImgFallback(this, 'US CMATIX', 'Studio Mark')"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <p class="font-display text-base font-bold tracking-[0.14em] text-white truncate">US CMATIX</p>
+                  <p class="font-serif italic text-gold text-sm truncate">CAPTURE · CREATE · INSPIRE</p>
+                </div>
+              </div>
+              <div class="text-right text-xs text-zinc-300 shrink-0">
+                <p class="font-medium text-white">iPhone 17 Pro Max</p>
+                <p class="text-zinc-400">Chh. Sambhajinagar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gear & Quality Strip -->
+    <section id="gear" class="border-y border-hairline bg-surface/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-4 rounded-2xl bg-elevated border border-hairline">
+          <p class="text-xs uppercase tracking-wider text-gold font-display">Camera Rig</p>
+          <p class="text-sm font-medium text-white mt-1">iPhone 17 Pro Max</p>
+          <p class="text-xs text-zinc-400 mt-1">Mobile cinema pipeline · Crisp 4K capture</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-elevated border border-hairline">
+          <p class="text-xs uppercase tracking-wider text-gold font-display">Stabilization</p>
+          <p class="text-sm font-medium text-white mt-1">Gimbal-Stabilized Reels</p>
+          <p class="text-xs text-zinc-400 mt-1">Smooth motion · Walking &amp; reveal shots</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-elevated border border-hairline">
+          <p class="text-xs uppercase tracking-wider text-gold font-display">Color Pipeline</p>
+          <p class="text-sm font-medium text-white mt-1">Cinematic Color Grading</p>
+          <p class="text-xs text-zinc-400 mt-1">Natural skin tones · Editorial contrast</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-elevated border border-hairline">
+          <p class="text-xs uppercase tracking-wider text-gold font-display">Honest Terms</p>
+          <p class="text-sm font-medium text-white mt-1">Zero Hidden Charges</p>
+          <p class="text-xs text-zinc-400 mt-1">Transparent rates · Confirmed before shoot</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Packages Grid -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-gold font-display">Services &amp; Packages</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-2">
+            Cinematic Services &amp; Packages
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+            Click any card or button to pre-fill your WhatsApp booking drawer. Marathi titles are paired with English subtitles on every package.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-surface border border-hairline text-xs sm:text-sm text-zinc-200 hover:border-gold/50 transition-colors"
+        >
+          Custom Enquiry
+        </button>
+      </div>
+
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
+    </section>
+
+    <!-- Transparent Pricing Summary Section -->
+    <section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="rounded-3xl bg-surface border border-hairline p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-hairline">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-gold font-display">Transparent Pricing</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1">
+              Package Summary · Zero Hidden Charges
+            </h2>
+            <p class="text-sm text-zinc-400 mt-1">
+              Custom shoot durations and outstation travel (beyond Chh. Sambhajinagar) are quoted upfront before confirmation.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openBookingModal('वेडिंग सिनेमॅटिक पॅकेज (Wedding Cinematic Package) — ₹10,000/-')"
+            class="px-5 py-3 rounded-xl bg-gold text-obsidian font-display font-semibold text-sm hover:bg-[#f0cf8e] transition-colors shrink-0"
+          >
+            Reserve Wedding Package (₹10,000/-)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+          <div class="p-5 rounded-2xl bg-elevated border border-hairline">
+            <p class="text-xs text-gold font-display uppercase tracking-wider">Commercial Reels</p>
+            <h3 class="text-lg font-semibold text-white mt-1">Business, Product &amp; Shop</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+              बिझनेस प्रमोशन, प्रॉडक्ट प्रमोशन व दुकान ओपनिंग — Quote-based as per deliverables &amp; shoot hours.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-elevated border border-hairline">
+            <p class="text-xs text-gold font-display uppercase tracking-wider">Moments &amp; Events</p>
+            <h3 class="text-lg font-semibold text-white mt-1">Car Delivery &amp; Festivals</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+              कार डिलिव्हरी व सण-उत्सव — Gimbal 4K reel capture with cinematic color grading &amp; beat sync.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-elevated border border-gold/40">
+            <p class="text-xs text-gold font-display uppercase tracking-wider">Featured Package</p>
+            <h3 class="text-lg font-semibold text-white mt-1">Wedding Cinematic — ₹10,000/-</h3>
+            <p class="text-xs text-zinc-300 mt-2 leading-relaxed">
+              6 Reels total (Mehndi 2, Haldi 2, Wedding 2), 4K quality, cinematic color grading.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-hairline">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden border border-gold/40 bg-elevated">
+              <img src="logo.jpg" alt="US CMATIX" class="w-full h-full object-cover" onerror="handleImgFallback(this, 'US', 'Logo')" />
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm tracking-wider text-white">US CMATIX</p>
+              <p class="text-xs text-gold">@us_cmatix</p>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Cinematic Reel Creator &amp; Video Editor in Chh. Sambhajinagar, Maharashtra. CAPTURE · CREATE · INSPIRE.
+          </p>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <p class="font-display text-xs uppercase tracking-wider text-zinc-300">Contact</p>
+          <p class="text-zinc-400">Location: Chh. Sambhajinagar, MH</p>
+          <p><a href="https://wa.me/918055606469" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-gold">WhatsApp: +91 8055606469</a></p>
+          <p><a href="tel:+919420313120" class="text-zinc-200 hover:text-gold">Call: +91 9420313120</a></p>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <p class="font-display text-xs uppercase tracking-wider text-zinc-300">Information &amp; Compliance</p>
+          <div class="flex flex-col items-start gap-1.5 text-xs text-zinc-400">
+            <button type="button" onclick="openComplianceModal('about')" class="hover:text-gold">About Us</button>
+            <button type="button" onclick="openComplianceModal('privacy')" class="hover:text-gold">Privacy Policy (DPDP)</button>
+            <button type="button" onclick="openComplianceModal('terms')" class="hover:text-gold">Terms &amp; Conditions</button>
+            <button type="button" onclick="openComplianceModal('refund')" class="hover:text-gold">Refund &amp; Cancellation Policy</button>
+            <button type="button" onclick="openComplianceModal('grievance')" class="hover:text-gold">Grievance Officer</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <p class="font-display text-xs uppercase tracking-wider text-zinc-300">Quick Booking</p>
+          <button
+            type="button"
+            onclick="openBookingModal()"
+            class="w-full px-4 py-2.5 rounded-xl bg-gold text-obsidian font-display font-semibold text-xs hover:bg-[#f0cf8e] transition-colors"
+          >
+            Open WhatsApp Enquiry
+          </button>
+          <button
+            type="button"
+            onclick="copyPhoneNumber()"
+            class="w-full px-4 py-2.5 rounded-xl bg-elevated border border-hairline text-zinc-200 text-xs hover:border-gold/40 transition-colors"
+          >
+            Copy Phone (8055606469)
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-400">
+        <p>© <span id="yearSpan">2026</span> US CMATIX (@us_cmatix). All rights reserved.</p>
+        <p class="text-zinc-300 font-medium">
+          Developed by :- Tanmay Prabhakar Dheple — Founder &amp; Owner (The Next Gen)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pre-Filled WhatsApp Booking Drawer / Modal -->
+  <div
+    id="bookingModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center sm:justify-end bg-black/75 backdrop-blur-sm p-0 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bookingModalTitle"
+  >
+    <div class="w-full sm:max-w-lg h-full sm:h-auto sm:max-h-[92vh] bg-surface border border-hairline sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-elevated">
+        <div>
+          <h2 id="bookingModalTitle" class="font-display font-semibold text-base text-white">
+            WhatsApp Shoot Booking · बुकिंग
+          </h2>
+          <p class="text-xs text-zinc-400">Target: +91 8055606469 (@us_cmatix)</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          class="w-9 h-9 rounded-xl bg-surface border border-hairline text-zinc-300 hover:text-white flex items-center justify-center"
+          aria-label="Close booking modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 flex-1">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-2">Message Language / संदेश भाषा</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-lang="bilingual" onclick="setMessageLang('bilingual')" class="lang-btn px-3 py-2 rounded-xl text-xs font-medium border border-gold bg-goldDim text-gold">
+              Marathi + English
+            </button>
+            <button type="button" data-lang="mr" onclick="setMessageLang('mr')" class="lang-btn px-3 py-2 rounded-xl text-xs font-medium border border-hairline bg-elevated text-zinc-300">
+              मराठी (MR)
+            </button>
+            <button type="button" data-lang="en" onclick="setMessageLang('en')" class="lang-btn px-3 py-2 rounded-xl text-xs font-medium border border-hairline bg-elevated text-zinc-300">
+              English (EN)
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="packageSelect" class="block text-xs text-zinc-400 mb-1.5">Video Type / Package (पॅकेज)</label>
+          <select id="packageSelect" onchange="updatePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-elevated border border-hairline text-sm text-white focus:outline-none focus:border-gold">
+            <option value="बिझनेस प्रमोशन (Business Promo)">बिझनेस प्रमोशन (Business Promo)</option>
+            <option value="प्रॉडक्ट प्रमोशन (Product Promo)">प्रॉडक्ट प्रमोशन (Product Promo)</option>
+            <option value="दुकान ओपनिंग (Shop Opening)">दुकान ओपनिंग (Shop Opening)</option>
+            <option value="कार डिलिव्हरी (Car Delivery)">कार डिलिव्हरी (Car Delivery)</option>
+            <option value="सण व उत्सव (Festival & Events)">सण व उत्सव (Festival &amp; Events)</option>
+            <option value="वेडिंग सिनेमॅटिक पॅकेज (Wedding Cinematic Package) — ₹10,000/-">
+              वेडिंग सिनेमॅटिक पॅकेज (Wedding Cinematic Package) — 6 Reels, ₹10,000/-
+            </option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="clientName" class="block text-xs text-zinc-400 mb-1.5">Client Name / नाव</label>
+            <input id="clientName" type="text" placeholder="e.g. Rahul Patil" oninput="updatePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-elevated border border-hairline text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="shootDate" class="block text-xs text-zinc-400 mb-1.5">Shoot Date / तारीख</label>
+            <input id="shootDate" type="date" oninput="updatePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-elevated border border-hairline text-sm text-white focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="shootLocation" class="block text-xs text-zinc-400 mb-1.5">Location / ठिकाण</label>
+          <input id="shootLocation" type="text" placeholder="Chh. Sambhajinagar" oninput="updatePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-elevated border border-hairline text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="shootNotes" class="block text-xs text-zinc-400 mb-1.5">Optional Notes / अतिरिक्त माहिती</label>
+          <textarea id="shootNotes" rows="2" placeholder="Reel count, song vibe, or editing details..." oninput="updatePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-elevated border border-hairline text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs text-zinc-400">Live WhatsApp Message Preview</span>
+            <button type="button" onclick="copyMessageText()" class="text-xs text-gold hover:underline">Copy Message</button>
+          </div>
+          <pre id="messagePreview" class="p-3.5 rounded-2xl bg-obsidian border border-hairline text-xs text-zinc-200 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        </div>
+
+        <label class="flex items-start gap-3 p-3 rounded-2xl bg-elevated border border-hairline cursor-pointer">
+          <input id="consentCheckbox" type="checkbox" checked class="mt-1 w-4 h-4 accent-[#e5c17b] rounded" />
+          <span class="text-xs text-zinc-300 leading-relaxed">
+            मी माझा तपशील WhatsApp बुकिंग चौकशीसाठी शेअर करण्यास संमती देतो/देते. · I consent to share my enquiry details for WhatsApp shoot booking under DPDP principles.
+          </span>
+        </label>
+      </div>
+
+      <div class="px-6 py-4 border-t border-hairline bg-elevated flex flex-col sm:flex-row gap-2.5">
+        <button type="button" onclick="copyPhoneNumber()" class="px-4 py-3 rounded-xl bg-surface border border-hairline text-xs font-medium text-zinc-200 hover:border-gold/40">
+          Copy Phone (8055606469)
+        </button>
+        <button type="button" onclick="sendOnWhatsApp()" class="flex-1 px-5 py-3 rounded-xl bg-gold text-obsidian font-display font-semibold text-sm hover:bg-[#f0cf8e] transition-colors text-center">
+          Send on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compliance / Info Modal -->
+  <div id="complianceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-2xl max-h-[88vh] bg-surface border border-hairline rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-elevated">
+        <h3 id="complianceTitle" class="font-display font-semibold text-base text-white">Compliance</h3>
+        <button type="button" onclick="closeComplianceModal()" class="w-9 h-9 rounded-xl bg-surface border border-hairline text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <div id="complianceBody" class="p-6 overflow-y-auto space-y-4 text-sm text-zinc-300 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Compact Cookie Consent Banner -->
+  <div id="cookieBanner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-40 rounded-2xl bg-surface/95 border border-hairline p-4 shadow-2xl backdrop-blur-md">
+    <p class="text-xs text-zinc-200 leading-relaxed">
+      <strong>Cookies &amp; Privacy:</strong> Essential browser storage only for UI preferences and consent state.
+    </p>
+    <div class="flex items-center justify-end gap-2 mt-3">
+      <button type="button" onclick="openComplianceModal('privacy')" class="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white">Privacy Policy</button>
+      <button type="button" onclick="dismissCookieBanner()" class="px-4 py-1.5 rounded-lg bg-gold text-obsidian font-semibold text-xs hover:bg-[#f0cf8e]">Accept</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-22 right-4 sm:right-6 z-50 hidden px-4 py-3 rounded-2xl bg-elevated border border-gold/50 text-xs sm:text-sm text-white shadow-2xl" role="status"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = '918055606469';
+    const PRIMARY_PHONE = '8055606469';
+    const ALT_PHONE = '9420313120';
+
+    const SERVICES_DATA = [
+      {
+        id: 'business-promo',
+        code: '01',
+        marathi: 'बिझनेस प्रमोशन',
+        english: 'Business Promo',
+        badge: 'Commercial 4K',
+        priceTag: 'Custom Quote',
+        descriptionMr: 'तुमच्या ब्रँड व सेवांसाठी हाय-इम्पॅक्ट सिनेमॅटिक रील्स.',
+        descriptionEn: 'Hook-driven commercial reels built for local authority & reach.'
+      },
+      {
+        id: 'product-promo',
+        code: '02',
+        marathi: 'प्रॉडक्ट प्रमोशन',
+        english: 'Product Promo',
+        badge: 'Macro & Gimbal',
+        priceTag: 'Custom Quote',
+        descriptionMr: 'उत्पादनाचे टेक्सचर, डिटेल्स आणि लाईट-शॅडो हायलाइट्स.',
+        descriptionEn: 'Crisp detail shots, lighting reveals, and color-graded edits.'
+      },
+      {
+        id: 'shop-opening',
+        code: '03',
+        marathi: 'दुकान ओपनिंग',
+        english: 'Shop Opening',
+        badge: 'Launch Coverage',
+        priceTag: 'Custom Quote',
+        descriptionMr: 'नवीन शोरूम किंवा दुकानाच्या उद्घाटनाचे यादगार कव्हरेज.',
+        descriptionEn: 'Grand opening walkthroughs, crowd energy, and launch reels.'
+      },
+      {
+        id: 'car-delivery',
+        code: '04',
+        marathi: 'कार डिलिव्हरी',
+        english: 'Car Delivery',
+        badge: 'Automotive Reel',
+        priceTag: 'Custom Quote',
+        descriptionMr: 'नवीन गाडीच्या डिलिव्हरीचे सिनेमॅटिक पॅनिंग व रिव्हील शॉट्स.',
+        descriptionEn: 'Smooth gimbal walks, interior details, and handover moments.'
+      },
+      {
+        id: 'festival-events',
+        code: '05',
+        marathi: 'सण व उत्सव',
+        english: 'Festival & Events',
+        badge: 'Event Edit',
+        priceTag: 'Custom Quote',
+        descriptionMr: 'गणेशोत्सव, नवरात्री, सांस्कृतिक व सामाजिक कार्यक्रमांचे रील्स.',
+        descriptionEn: 'Cultural celebrations, stage energy, and beat-synced edits.'
+      },
+      {
+        id: 'wedding-package',
+        code: '06',
+        marathi: 'वेडिंग सिनेमॅटिक पॅकेज',
+        english: 'Wedding Cinematic Package',
+        badge: '6 Reels · 4K',
+        priceTag: '₹10,000/-',
+        descriptionMr: 'एकूण ६ रील्स (मेहंदी २, हळद २, वेडिंग २), ४K गुणवत्ता व कलर ग्रेडिंग.',
+        descriptionEn: '6 Reels (Mehndi 2, Haldi 2, Wedding 2), 4K quality, ₹10,000/-.'
+      }
+    ];
+
+    let currentMsgLang = 'bilingual';
+
+    function handleImgFallback(imgEl, marathiLabel, englishLabel) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      const parent = imgEl.parentElement;
+      imgEl.remove();
+      const fallback = document.createElement('div');
+      fallback.className = 'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#14141a] via-[#0b0b0e] to-[#050506] p-2 text-center';
+      fallback.innerHTML = `
+        <span class="font-display text-xs font-bold text-gold">${marathiLabel}</span>
+        <span class="text-[9px] text-zinc-400">${englishLabel}</span>
+      `;
+      parent.appendChild(fallback);
+    }
+
+    function handleGimbalFallback(imgEl) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      imgEl.src = 'logo.jpg';
+      imgEl.className = 'w-full h-full object-contain p-10 opacity-90';
+      imgEl.onerror = () => handleImgFallback(imgEl, 'GIMBAL RIG', 'iPhone 17 Pro Max');
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = SERVICES_DATA.map((item) => {
+        const selectLabel = `${item.marathi} (${item.english})${item.id === 'wedding-package' ? ' — ₹10,000/-' : ''}`;
+        const isFeatured = item.id === 'wedding-package';
+        return `
+          <article
+            onclick="openBookingModal('${selectLabel.replace(/'/g, "\\'")}')"
+            class="card-hover cursor-pointer group rounded-3xl bg-surface border ${isFeatured ? 'border-gold/40' : 'border-hairline'} p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-display text-xs font-semibold text-gold/80">${item.code}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-zinc-200">
+                    ${item.badge}
+                  </span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full ${isFeatured ? 'bg-gold text-obsidian' : 'bg-goldDim text-gold border border-gold/25'} text-[11px] font-display font-semibold">
+                  ${item.priceTag}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="font-serif text-2xl text-white group-hover:text-gold transition-colors">
+                  ${item.marathi}
+                </h3>
+                <p class="text-xs uppercase tracking-[0.14em] text-zinc-400 font-display mt-0.5">
+                  ${item.english}
+                </p>
+                <p class="text-sm text-zinc-300 mt-3 leading-relaxed">${item.descriptionMr}</p>
+                <p class="text-xs text-zinc-400 mt-1">${item.descriptionEn}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-4 border-t border-hairline" onclick="event.stopPropagation()">
+              <button
+                type="button"
+                onclick="openBookingModal('${selectLabel.replace(/'/g, "\\'")}')"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-elevated border border-hairline text-xs font-medium text-white hover:border-gold/60 transition-colors"
+              >
+                Select for Enquiry
+              </button>
+              <button
+                type="button"
+                onclick="openBookingModal('${selectLabel.replace(/'/g, "\\'")}')"
+                class="px-3.5 py-2.5 rounded-xl bg-gold text-obsidian font-display font-semibold text-xs hover:bg-[#f0cf8e] transition-colors"
+              >
+                Book Shoot
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openBookingModal(packageValue) {
+      const select = document.getElementById('packageSelect');
+      if (packageValue) {
+        const matched = Array.from(select.options).find((opt) =>
+          opt.value.includes(packageValue.split(' (')[0]) || opt.value === packageValue
+        );
+        if (matched) select.value = matched.value;
+      }
+      updatePreview();
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setMessageLang(lang) {
+      currentMsgLang = lang;
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.className = active
+          ? 'lang-btn px-3 py-2 rounded-xl text-xs font-medium border border-gold bg-goldDim text-gold'
+          : 'lang-btn px-3 py-2 rounded-xl text-xs font-medium border border-hairline bg-elevated text-zinc-300';
+      });
+      updatePreview();
+    }
+
+    function buildWhatsAppMessage() {
+      const pkg = document.getElementById('packageSelect').value;
+      const name = document.getElementById('clientName').value.trim() || 'Client';
+      const date = document.getElementById('shootDate').value || 'TBD';
+      const loc = document.getElementById('shootLocation').value.trim() || 'Chh. Sambhajinagar';
+      const notes = document.getElementById('shootNotes').value.trim();
+
+      const mrLine = `नमस्कार US CMATIX, मला ${pkg} साठी शूट/एडिटिंग बुकिंग करायची आहे.\nनाव: ${name}\nतारीख: ${date}\nठिकाण: ${loc}${notes ? `\nनोंद: ${notes}` : ''}`;
+      const enLine = `Hello US CMATIX (@us_cmatix), I would like to book a shoot/edit for ${pkg}.\nName: ${name}\nDate: ${date}\nLocation: ${loc}${notes ? `\nNotes: ${notes}` : ''}`;
+
+      if (currentMsgLang === 'mr') return mrLine;
+      if (currentMsgLang === 'en') return enLine;
+      return `${mrLine}\n\n---\n${enLine}`;
+    }
+
+    function updatePreview() {
+      document.getElementById('messagePreview').textContent = buildWhatsAppMessage();
+    }
+
+    function sendOnWhatsApp() {
+      const consent = document.getElementById('consentCheckbox').checked;
+      if (!consent) {
+        showToast('कृपया संमती बॉक्स तपासा · Please tick the DPDP consent checkbox first.');
+        return;
+      }
+      const message = buildWhatsAppMessage();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyToClipboard(text, feedbackMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(feedbackMsg);
+      } catch (err) {
+        showToast('Copy failed · कृपया नंबर मॅन्युअली कॉपी करा: ' + PRIMARY_PHONE);
+      }
+    }
+
+    function copyPhoneNumber() {
+      copyToClipboard(PRIMARY_PHONE, `Phone copied: ${PRIMARY_PHONE} · नंबर कॉपी झाला!`);
+    }
+
+    function copyMessageText() {
+      copyToClipboard(buildWhatsAppMessage(), 'WhatsApp message copied · संदेश कॉपी झाला!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    const COMPLIANCE_CONTENT = {
+      about: {
+        title: 'About Us · आमच्याबद्दल (US CMATIX)',
+        html: `
+          <p><strong>US CMATIX (@us_cmatix)</strong> is a Cinematic Reel Creator &amp; Video Editor based in Chh. Sambhajinagar, Maharashtra. Tagline: <em>CAPTURE · CREATE · INSPIRE</em>.</p>
+          <p>आम्ही iPhone 17 Pro Max, गिम्बल स्टॅबिलायझेशन आणि ४K कलर ग्रेडिंगसह बिझनेस प्रमोशन, दुकान ओपनिंग, कार डिलिव्हरी, सण-उत्सव आणि वेडिंग पॅकेजेस तयार करतो.</p>
+        `
+      },
+      contact: {
+        title: 'Contact Us · संपर्क',
+        html: `
+          <p><strong>Location:</strong> Chh. Sambhajinagar, Maharashtra</p>
+          <p><strong>Primary WhatsApp &amp; Call:</strong> 8055606469</p>
+          <p><strong>Alternate Phone:</strong> 9420313120</p>
+          <p><strong>Instagram:</strong> @us_cmatix</p>
+        `
+      },
+      privacy: {
+        title: 'Privacy Policy (DPDP Act Friendly)',
+        html: `
+          <p>We collect only the booking details you voluntarily enter (Name, Date, Location, Notes) to prepare your WhatsApp enquiry to <strong>+91 8055606469</strong>. No data is sold or used for third-party ad tracking.</p>
+          <p>तुमची माहिती केवळ शूट चौकशी व बुकिंग संवादापुरती मर्यादित राहते.</p>
+        `
+      },
+      terms: {
+        title: 'Terms &amp; Conditions',
+        html: `
+          <p>Shoot timings, deliverables, and outstation travel charges are confirmed in writing/WhatsApp prior to booking. Featured Wedding Cinematic Package includes 6 Reels (Mehndi 2, Haldi 2, Wedding 2) at ₹10,000/-.</p>
+        `
+      },
+      refund: {
+        title: 'Refund &amp; Cancellation Policy',
+        html: `
+          <p>Date rescheduling is accommodated subject to crew availability. Any advance paid for confirmed shoot dates follows the mutually agreed booking terms shared on WhatsApp before payment.</p>
+        `
+      },
+      grievance: {
+        title: 'Grievance Officer · तक्रार निवारण अधिकारी',
+        html: `
+          <p>For privacy, booking, or content grievances under applicable Indian guidelines, contact <strong>US CMATIX Grievance Desk</strong> via WhatsApp/Phone at <strong>8055606469</strong> or <strong>9420313120</strong>.</p>
+        `
+      }
+    };
+
+    function openComplianceModal(key) {
+      const item = COMPLIANCE_CONTENT[key] || COMPLIANCE_CONTENT.about;
+      document.getElementById('complianceTitle').innerHTML = item.title;
+      document.getElementById('complianceBody').innerHTML = item.html;
+      const modal = document.getElementById('complianceModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeComplianceModal() {
+      const modal = document.getElementById('complianceModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function dismissCookieBanner() {
+      document.getElementById('cookieBanner').classList.add('hidden');
+      try { localStorage.setItem('usc_cookie_ok', '1'); } catch (e) {}
+    }
+
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+    renderServices();
+    updatePreview();
+    try {
+      if (localStorage.getItem('usc_cookie_ok') === '1') {
+        document.getElementById('cookieBanner').classList.add('hidden');
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
